@@ -112,32 +112,35 @@ export function Pricing() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
-            className="rounded-xl border border-border-subtle bg-surface p-8"
+            className="rounded-xl border border-border-subtle p-8"
+            style={{ background: '#0D0D12', position: 'relative', zIndex: 1 }}
           >
-            <div className="mb-6">
-              <h3 className="text-lg font-medium text-text-primary mb-1">Free</h3>
-              <p className="text-xs text-text-secondary">For individuals getting started</p>
+            <div style={{ position: 'relative', zIndex: 10 }}>
+              <div className="mb-6">
+                <h3 className="text-lg font-medium mb-1" style={{ color: '#F2F2F7' }}>Free</h3>
+                <p className="text-xs text-text-secondary">For individuals getting started</p>
+              </div>
+
+              <div className="flex items-baseline gap-1 mb-6">
+                <span style={{ fontSize: '56px', fontWeight: 700, color: '#F2F2F7', lineHeight: 1 }}>$0</span>
+                <span className="text-sm text-text-tertiary">/month</span>
+              </div>
+
+              <ul className="space-y-3 mb-8">
+                {FREE_FEATURES.map((f) => (
+                  <li key={f} className="flex items-center gap-2.5 text-sm text-text-secondary">
+                    <CheckIcon muted />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+
+              <Link href="/signup" className="block">
+                <Button variant="outline" size="md" className="w-full">
+                  Get started free
+                </Button>
+              </Link>
             </div>
-
-            <div className="flex items-baseline gap-1 mb-6">
-              <span className="text-3xl font-semibold text-text-primary">$0</span>
-              <span className="text-sm text-text-tertiary">/month</span>
-            </div>
-
-            <ul className="space-y-3 mb-8">
-              {FREE_FEATURES.map((f) => (
-                <li key={f} className="flex items-center gap-2.5 text-sm text-text-secondary">
-                  <CheckIcon muted />
-                  {f}
-                </li>
-              ))}
-            </ul>
-
-            <Link href="/signup" className="block">
-              <Button variant="outline" size="md" className="w-full">
-                Get started free
-              </Button>
-            </Link>
           </motion.div>
 
           {/* Pro card */}
@@ -146,55 +149,58 @@ export function Pricing() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, ease: EASE_OUT_EXPO, delay: 0.08 }}
-            className="rounded-xl bg-surface p-8 relative"
+            className="rounded-xl p-8 relative"
             style={{
+              background: '#0D0D12',
               border: '1px solid rgba(255,159,10,0.3)',
               boxShadow: '0 0 0 1px rgba(255,159,10,0.15), 0 0 40px rgba(255,159,10,0.08)',
             }}
           >
             {/* Most Popular badge */}
-            <div className="absolute -top-3 left-1/2 -translate-x-1/2">
+            <div className="absolute -top-3 left-1/2 -translate-x-1/2" style={{ zIndex: 20 }}>
               <Badge variant="amber" size="sm">Most Popular</Badge>
             </div>
 
-            <div className="mb-6">
-              <h3 className="text-lg font-medium text-text-primary mb-1">Pro</h3>
-              <p className="text-xs text-text-secondary">For teams that close deals</p>
+            <div style={{ position: 'relative', zIndex: 10 }}>
+              <div className="mb-6">
+                <h3 className="text-lg font-medium mb-1" style={{ color: '#F2F2F7' }}>Pro</h3>
+                <p className="text-xs text-text-secondary">For teams that close deals</p>
+              </div>
+
+              {/* Animated price */}
+              <div className="flex items-baseline gap-1 mb-6" style={{ overflow: 'visible', minHeight: '64px' }}>
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={proPrice}
+                    initial={{ y: 20, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    exit={{ y: -20, opacity: 0 }}
+                    transition={{ duration: 0.25, ease: EASE_OUT_EXPO }}
+                    style={{ fontSize: '56px', fontWeight: 700, color: '#F2F2F7', lineHeight: 1, display: 'inline-block' }}
+                  >
+                    ${proPrice}
+                  </motion.span>
+                </AnimatePresence>
+                <span className="text-sm text-text-tertiary">
+                  /month{annual ? ', billed annually' : ''}
+                </span>
+              </div>
+
+              <ul className="space-y-3 mb-8">
+                {PRO_FEATURES.map((f) => (
+                  <li key={f} className="flex items-center gap-2.5 text-sm text-text-secondary">
+                    <CheckIcon />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+
+              <Link href="/signup" className="block">
+                <Button variant="primary" size="md" className="w-full">
+                  Start Pro →
+                </Button>
+              </Link>
             </div>
-
-            {/* Animated price */}
-            <div className="flex items-baseline gap-1 mb-6 h-10 overflow-hidden">
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={proPrice}
-                  initial={{ y: 20, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={{ y: -20, opacity: 0 }}
-                  transition={{ duration: 0.25, ease: EASE_OUT_EXPO }}
-                  className="text-3xl font-semibold text-text-primary"
-                >
-                  ${proPrice}
-                </motion.span>
-              </AnimatePresence>
-              <span className="text-sm text-text-tertiary">
-                /month{annual ? ', billed annually' : ''}
-              </span>
-            </div>
-
-            <ul className="space-y-3 mb-8">
-              {PRO_FEATURES.map((f) => (
-                <li key={f} className="flex items-center gap-2.5 text-sm text-text-secondary">
-                  <CheckIcon />
-                  {f}
-                </li>
-              ))}
-            </ul>
-
-            <Link href="/signup" className="block">
-              <Button variant="primary" size="md" className="w-full">
-                Start Pro →
-              </Button>
-            </Link>
           </motion.div>
 
         </div>

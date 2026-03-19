@@ -1,7 +1,17 @@
+import { Hero } from '@/components/marketing/Hero'
+import { Features } from '@/components/marketing/Features'
+import { LiveDemo } from '@/components/marketing/LiveDemo'
+import { StatsBar } from '@/components/marketing/StatsBar'
+import { Pricing } from '@/components/marketing/Pricing'
+
 export default function LandingPage() {
   return (
-    <div className="min-h-screen pt-16 flex items-center justify-center">
-      <p className="text-text-tertiary text-sm">Landing page — coming soon</p>
-    </div>
+    <>
+      <Hero />
+      <Features />
+      <LiveDemo />
+      <StatsBar />
+      <Pricing />
+    </>
   )
 }
